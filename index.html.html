@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Building-scale Circularity Indicator (BuCI)</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 1000px; margin: auto; }
+    h2 { margin-top: 40px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input { margin-top: 5px; padding: 5px; width: 100%; }
+    button { margin-top: 20px; padding: 10px 20px; font-weight: bold; }
+    #result { margin-top: 30px; font-size: 18px; font-weight: bold; }
+    hr { margin: 40px 0; }
+  </style>
+</head>
+<body>
+  <h1>Building-scale Circularity Indicator (BuCI)</h1>
+
+  <h2>SITE</h2>
+  <label>Status (green area / construction): <input id="site_status" /></label>
+  <label>Demolished (valuable / weak): <input id="site_demolished" /></label>
+  <label>Excavation (less / much): <input id="site_excavation" /></label>
+  <label>Reusing Excavation Soil (reused / wasted): <input id="site_soil" /></label>
+
+  <h2>STRUCTURE</h2>
+  <label>Lifespan (years): <input type="number" id="str_lifespan" /></label>
+  <label>Material (bio-based / technical): <input id="str_material" /></label>
+  <label>Carbon Emission (kgCO₂): <input id="str_ghg" /></label>
+  <label>Reused / Recycled Material: <input id="str_reused" /></label>
+  <label>Disassembly of Connections: <input id="str_disconn" /></label>
+  <label>Disassembly of Structural Elements: <input id="str_diselem" /></label>
+  <label>Design of End-of-Life Scenarios: <input id="str_eol" /></label>
+  <label>Repair Potential: <input id="str_repair" /></label>
+  <label>Repair Lifespan: <input id="str_repairlife" /></label>
+  <label>Reuse as System: <input id="str_resys" /></label>
+  <label>Reuse as Component: <input id="str_recomp" /></label>
+  <label>Reuse as Material: <input id="str_remat" /></label>
+  <label>Reuse as Structural Element: <input id="str_restruct" /></label>
+  <label>Recycle (upcycle): <input id="str_recycle" /></label>
+  <label>Energy Recovery: <input id="str_energy" /></label>
+  <label>Safety Against Lateral Forces: <input id="str_safety" /></label>
+
+<h2>SKIN</h2>
+<label>Lifespan (years): <input type="number" id="skin_life" /></label>
+<label>Material (bio-based / technical): <input id="skin_mat" /></label>
+<label>Carbon Emission (kgCO₂): <input id="skin_ghg" /></label>
+<label>Reused / Recycled Material: <input id="skin_reuse" /></label>
+<label>Design of EoL Scenarios: <input id="skin_eol" /></label>
+<label>Reuse as Material: <input id="skin_reusemat" /></label>
+<label>Repair Easiness: <input id="skin_repair" /></label>
+<label>Repair Lifespan: <input id="skin_repairlife" /></label>
+<label>Repair as Material: <input id="skin_repairmat" /></label>
+<label>Repair as Component: <input id="skin_repaircomp" /></label>
+<label>Repair as System: <input id="skin_repairsys" /></label>
+<label>Recycle (upcycle): <input id="skin_recycle" /></label>
+<label>Thermal Comfort: <input id="skin_thermal" /></label>
+<label>Daylight Comfort: <input id="skin_daylight" /></label>
+<label>Cross Ventilation: <input id="skin_vent" /></label>
+
+<h2>SERVICES</h2>
+<label>Lifespan (years): <input type="number" id="serv_life" /></label>
+<label>Flexibility: <input id="serv_flex" /></label>
+<label>Design of EoL Scenarios: <input id="serv_eol" /></label>
+<label>Reused Materials: <input id="serv_reusemat" /></label>
+<label>Disassembly: <input id="serv_disassembly" /></label>
+<label>Repair Lifespan: <input id="serv_repairlife" /></label>
+<label>Repair Easiness: <input id="serv_repair" /></label>
+<label>Reuse Potential: <input id="serv_reusepot" /></label>
+<label>Refurbish Potential: <input id="serv_refurb" /></label>
+<label>Recycle (upcycle): <input id="serv_recycle" /></label>
+<label>Smart Digitalized Systems: <input id="serv_smart" /></label>
+<label>Waste Management: <input id="serv_waste" /></label>
+<label>Water Management: <input id="serv_water" /></label>
+<label>Energy Production: <input id="serv_energy" /></label>
+
+<h2>SPACE PLAN</h2>
+<label>Function: <input id="space_func" /></label>
+<label>Lifespan: <input type="number" id="space_life" /></label>
+<label>Modularity of Wall Systems: <input id="space_modwall" /></label>
+<label>Modularity of Floor Systems: <input id="space_modfloor" /></label>
+<label>Reused Material in Walls: <input id="space_rewall" /></label>
+<label>Reused Material in Floors: <input id="space_refloor" /></label>
+<label>Wall Integrated Service Sys.: <input id="space_intwall" /></label>
+<label>Floor Integrated Service Sys.: <input id="space_intfloor" /></label>
+<label>Wall as Load Bearing: <input id="space_loadwall" /></label>
+<label>Finishing for Wall: <input id="space_finwall" /></label>
+<label>Finishing for Floor: <input id="space_finfloor" /></label>
+<label>Finishing for Ceiling: <input id="space_finceil" /></label>
+<label>Dis. of Connections Wall Sys.: <input id="space_disconnwall" /></label>
+<label>Dis. of Connections Floor Sys.: <input id="space_disconnfloor" /></label>
+<label>Reuse Potential- Wall Systems: <input id="space_reusewall" /></label>
+<label>Reuse Potential- Floor Systems: <input id="space_reusefloor" /></label>
+<label>Repair Lifespan- Wall Systems: <input id="space_repairwall" /></label>
+<label>Repair Lifespan- Floor Systems: <input id="space_repairfloor" /></label>
+<label>Repair Easiness- Wall Systems: <input id="space_easewall" /></label>
+<label>Repair Easiness- Floor Systems: <input id="space_easefloor" /></label>
+<label>Upcycle- Wall Systems: <input id="space_upwall" /></label>
+<label>Upcycle- Floor Systems: <input id="space_upfloor" /></label>
+<label>Multiuser: <input id="space_multiuser" /></label>
+<label>Multifunction: <input id="space_multifunc" /></label>
+<label>Permanent / Limited Usage: <input id="space_perm" /></label>
+
+<h2>STUFF</h2>
+<label>Local Furniture: <input id="stuff_local" /></label>
+<label>Virgin / Raw Material: <input id="stuff_raw" /></label>
+<label>Second-Hand Usage: <input id="stuff_second" /></label>
+<label>Repair Potential: <input id="stuff_repair" /></label>
+<label>Reuse Potential: <input id="stuff_reuse" /></label>
+<label>Remanufacture Potential: <input id="stuff_reman" /></label>
+
+
+
+  <hr />
+
+  <script>
+    function toBinary(val) {
+      if (!val) return 0;
+      val = val.toString().trim().toLowerCase();
+      if (["yes", "1", "bio-based", "reused", "weak", "construction", "less"].includes(val)) return 1;
+      if (["no", "0", "technical", "wasted", "valuable", "green area", "much"].includes(val)) return 0;
+      return 0;
+    }
+    
+    function calculate() {
+      // SITE
+      let site_status = toBinary(document.getElementById("site_status").value);
+      let site_demolished = toBinary(document.getElementById("site_demolished").value);
+      let site_excavation = toBinary(document.getElementById("site_excavation").value);
+      let site_soil = toBinary(document.getElementById("site_soil").value);
+      let site_kpis = [site_status, site_demolished, site_excavation, site_soil];
+      let site_score = site_kpis.reduce((a, b) => a + b, 0);
+      let site_pct = site_score / site_kpis.length;
+
+      // STRUCTURE
+      let str_lifespan = Number(document.getElementById("str_lifespan").value) > 60 ? 1 : 0;
+      let str_material = toBinary(document.getElementById("str_material").value);
+      let str_ghg = Number(document.getElementById("str_ghg").value) <= 200 ? 1 : 0;
+      let str_kpis = [
+        str_lifespan, str_material, str_ghg,
+        toBinary(document.getElementById("str_reused").value),
+        toBinary(document.getElementById("str_disconn").value),
+        toBinary(document.getElementById("str_diselem").value),
+        toBinary(document.getElementById("str_eol").value),
+        toBinary(document.getElementById("str_repair").value),
+        toBinary(document.getElementById("str_repairlife").value),
+        toBinary(document.getElementById("str_resys").value),
+        toBinary(document.getElementById("str_recomp").value),
+        toBinary(document.getElementById("str_remat").value),
+        toBinary(document.getElementById("str_restruct").value),
+        toBinary(document.getElementById("str_recycle").value),
+        toBinary(document.getElementById("str_energy").value),
+        toBinary(document.getElementById("str_safety").value)
+      ];
+      let str_score = str_kpis.reduce((a, b) => a + b, 0);
+      let str_pct = str_score / str_kpis.length;
+
+      // SKIN
+      const skin_ids = [
+        "skin_life", "skin_mat", "skin_ghg", "skin_reuse", "skin_eol",
+        "skin_reusemat", "skin_repair", "skin_repairlife", "skin_repairmat",
+        "skin_repaircomp", "skin_repairsys", "skin_recycle",
+        "skin_thermal", "skin_daylight", "skin_vent"
+      ];
+      let skin_life = Number(document.getElementById("skin_life").value) > 30 ? 1 : 0;
+      let skin_ghg = Number(document.getElementById("skin_ghg").value) <= 200 ? 1 : 0;
+      let skin_kpis = [skin_life];
+      for (let i = 1; i < skin_ids.length; i++) {
+        if (skin_ids[i] === "skin_ghg") {
+          skin_kpis.push(skin_ghg);
+        } else {
+          skin_kpis.push(toBinary(document.getElementById(skin_ids[i]).value));
+        }
+      }
+      let skin_score = skin_kpis.reduce((a, b) => a + b, 0);
+      let skin_pct = skin_score / skin_kpis.length;
+
+      // SERVICES
+      const serv_ids = [
+        "serv_life", "serv_flex", "serv_eol", "serv_reusemat", "serv_disassembly",
+        "serv_repairlife", "serv_repair", "serv_reusepot", "serv_refurb",
+        "serv_recycle", "serv_smart", "serv_waste", "serv_water", "serv_energy"
+      ];
+      let serv_life = Number(document.getElementById("serv_life").value) > 20 ? 1 : 0;
+      let serv_kpis = [serv_life];
+      for (let i = 1; i < serv_ids.length; i++) {
+        serv_kpis.push(toBinary(document.getElementById(serv_ids[i]).value));
+      }
+      let serv_score = serv_kpis.reduce((a, b) => a + b, 0);
+      let serv_pct = serv_score / serv_kpis.length;
+
+      // SPACE PLAN
+      const space_ids = [
+        "space_func", "space_life", "space_modwall", "space_modfloor", "space_rewall",
+        "space_refloor", "space_intwall", "space_intfloor", "space_loadwall",
+        "space_finwall", "space_finfloor", "space_finceil", "space_disconnwall",
+        "space_disconnfloor", "space_reusewall", "space_reusefloor", "space_repairwall",
+        "space_repairfloor", "space_easewall", "space_easefloor", "space_upwall",
+        "space_upfloor", "space_multiuser", "space_multifunc", "space_perm"
+      ];
+      let space_kpis = [];
+      for (let id of space_ids) {
+        space_kpis.push(toBinary(document.getElementById(id).value));
+      }
+      let space_score = space_kpis.reduce((a, b) => a + b, 0);
+      let space_pct = space_score / space_kpis.length;
+
+      // STUFF
+      const stuff_ids = [
+        "stuff_local", "stuff_raw", "stuff_second", "stuff_repair", "stuff_reuse", "stuff_reman"
+      ];
+      let stuff_kpis = [];
+      for (let id of stuff_ids) {
+        stuff_kpis.push(toBinary(document.getElementById(id).value));
+      }
+      let stuff_score = stuff_kpis.reduce((a, b) => a + b, 0);
+      let stuff_pct = stuff_score / stuff_kpis.length;
+
+      // TOTAL WEIGHTED SCORE
+      let total = (
+        site_pct * 0.10 +
+        str_pct * 0.30 +
+        skin_pct * 0.22 +
+        serv_pct * 0.13 +
+        space_pct * 0.20 +
+        stuff_pct * 0.05
+      ) * 100;
+
+      document.getElementById("result").innerHTML =
+        `<br><strong>RESULTS:</strong><br>
+        SITE: %${(site_pct * 100).toFixed(1)}<br>
+        STRUCTURE: %${(str_pct * 100).toFixed(1)}<br>
+        SKIN: %${(skin_pct * 100).toFixed(1)}<br>
+        SERVICES: %${(serv_pct * 100).toFixed(1)}<br>
+        SPACE PLAN: %${(space_pct * 100).toFixed(1)}<br>
+        STUFF: %${(stuff_pct * 100).toFixed(1)}<br><br>
+        <span style="font-size:20px">TOTAL WEIGHTED SCORE: <strong>%${total.toFixed(1)}</strong></span>`;
+    }
+  </script>
+
+  <button onclick="calculate()">CALCULATE</button>
+  <div id="result"></div>
+
+</body>
+</html>
+
